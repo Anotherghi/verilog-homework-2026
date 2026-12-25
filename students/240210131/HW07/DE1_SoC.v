@@ -21,8 +21,8 @@ module DE1_SoC(KEY_N, LEDR, HEX0_N);
 	assign key_clk = ~KEY_N[0];
 	assign rst_gear = rst | q[3];
 
-	clk_gen_o #(4000000) u_clk1(8'd50, 8'd250, clk_1hz);
-	clk_gen_o #(2000000) u_clk2(8'd50, 8'd250, clk_2hz);
+	clk_gen_o u_clk1(8'd50, 8'd100, clk_1hz);
+	clk_gen_o u_clk2(8'd50, 8'd50, clk_2hz);
 	cd4017 u_cd4017(key_clk, rst_gear, 1'b0, cout, q);
 	cd4511 u_cd4511(q[1], q[2], 1'b0, 1'b0, a, b, c, d, e, f, g);
 
